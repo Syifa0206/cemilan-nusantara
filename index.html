@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>El Syifa — Kopi Spesialti &amp; Self-Order PWA</title>
+  <meta name="description" content="Kopi spesialti, roti panggang segar, suasana hangat di jantung kota. Pesan mandiri tanpa antre dan lacak pesanan real-time.">
+  <meta name="theme-color" content="#1B221C">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+
+  <!-- Tipografi hangat & modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- =====================================================================
+       NAVBAR ATAS
+  ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" onclick="scrollToSection('beranda')">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="navBrandName">El Syifa</strong>
+          <small id="navBrandSub">kopi spesialti</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#menu" onclick="scrollToSection('menu')">Menu</a>
+        <a href="#tentang" onclick="scrollToSection('tentang')">Tentang</a>
+        <a href="#lacak" onclick="scrollToSection('lacak')">Lacak Pesanan</a>
+        <a href="#kontak" onclick="scrollToSection('kontak')">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="btnInstallApp" style="display:none;" title="Install Aplikasi PWA" aria-label="Install Aplikasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btnThemeToggle" title="Ganti Mode Gelap/Terang" aria-label="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn cart-trigger" id="btnOpenCart" aria-label="Buka Keranjang">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm hide-mobile" onclick="openCartOrMenu()">Pesan Sekarang</button>
+        <button class="staff-link hide-mobile" id="btnStaffLogin">Login Staf</button>
+
+        <button class="icon-btn mobile-menu-btn" id="btnMobileMenu" aria-label="Menu Navigasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#menu" onclick="closeMobileNav(); scrollToSection('menu')">Menu Lengkap</a>
+      <a href="#tentang" onclick="closeMobileNav(); scrollToSection('tentang')">Tentang Kami</a>
+      <a href="#lacak" onclick="closeMobileNav(); scrollToSection('lacak')">Lacak Pesanan</a>
+      <a href="#kontak" onclick="closeMobileNav(); scrollToSection('kontak')">Kontak</a>
+      <div class="mobile-nav-actions">
+        <button class="btn btn-primary" onclick="closeMobileNav(); openCartOrMenu()">Pesan Sekarang</button>
+        <button class="btn btn-outline" onclick="closeMobileNav(); openStaffLoginModal()">Login Staf</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="publicApp">
+    <!-- ===================================================================
+         HERO SECTION
+    ==================================================================== -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-pill" id="modeBadge">☕ Self-Order QR &amp; Lacak Real-Time</span>
+          <h1 class="hero-title">Kopi yang bikin jatuh cinta di tegukan pertama</h1>
+          <p class="hero-subtitle" id="heroTagline">Kopi spesialti, roti panggang segar, suasana hangat di jantung kota.</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" onclick="scrollToSection('menu')">Lihat Menu</button>
+            <button class="btn btn-outline btn-lg" onclick="scrollToSection('lacak')">Lacak Pesanan</button>
+          </div>
+
+          <div class="hero-badges">
+            <div class="hero-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+              <span>Kopi Spesialti</span>
+            </div>
+            <div class="hero-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span>Dibuat Penuh Cinta</span>
+            </div>
+            <div class="hero-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Nyaman Setiap Hari</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="./assets/hero-coffee.png" alt="Kopi spesialti dan croissant hangat El Syifa" loading="eager">
+          </div>
+          <div class="floating-arabika">
+            <span class="dot"></span>
+            <span>100% Arabika</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STRIP KEUNGGULAN KEDAI (4 KOLOM)
+    ==================================================================== -->
+    <section class="features-strip" id="tentang">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9Z"/><path d="M12 4c-1.5 3-1.5 6 0 9s1.5 6 0 9"/></svg>
+            </div>
+            <h3>Biji Kopi Pilihan</h3>
+            <p>Dipetik dari perkebunan dataran tinggi Nusantara dengan kurasi rasa terbaik.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </div>
+            <h3>Sangrai Segar</h3>
+            <p>Disangrai setiap pekan dalam batch kecil agar aroma karamel dan cokelatnya terjaga.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Barista Berpengalaman</h3>
+            <p>Setiap cangkir diracik presisi dengan takaran pas dan kehangatan pelayanan.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Ruang yang Nyaman</h3>
+            <p>Sudut tenang untuk bekerja, berbincang santai, atau sekadar menikmati sore.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEKSI MINUMAN POPULER (SAGE GREEN CONTAINER)
+    ==================================================================== -->
+    <section class="popular-section">
+      <div class="container">
+        <div class="sage-banner">
+          <div class="sage-left">
+            <span class="sage-eyebrow">Favorit Pelanggan</span>
+            <h2 class="sage-title">Minuman &amp; Pastry Populer</h2>
+            <p class="sage-desc">Racikan paling sering dipesan hari ini. Segar dibuat saat pesanan masuk.</p>
+            <button class="btn btn-dark-contrast" onclick="scrollToSection('menu')">Lihat Semua Menu →</button>
+          </div>
+          <div class="sage-right" id="popularGrid">
+            <!-- Diisi dinamis oleh app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         HALAMAN MENU LENGKAP & SELF-ORDER
+    ==================================================================== -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Katalog Menu</span>
+            <h2 class="section-title">Pilih Menu Favoritmu</h2>
+          </div>
+          <div class="menu-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="menuSearchInput" placeholder="Cari kopi, matcha, croissant...">
+            </div>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills">
+          <button class="pill active" data-cat="Semua">Semua</button>
+          <button class="pill" data-cat="Kopi">Kopi</button>
+          <button class="pill" data-cat="Non-Kopi">Non-Kopi</button>
+          <button class="pill" data-cat="Pastry & Cemilan">Pastry &amp; Cemilan</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LACAK PESANAN REAL-TIME
+    ==================================================================== -->
+    <section class="track-section" id="lacak">
+      <div class="container">
+        <div class="track-card">
+          <div class="track-header">
+            <span class="section-eyebrow">Status Real-Time</span>
+            <h2 class="section-title">Lacak Pesanan Kamu</h2>
+            <p class="muted">Masukkan <strong>ID Order</strong> (mis. <code>EH-261229-XXXX</code>) atau <strong>Nomor Antrian</strong> (mis. <code>A-001</code>) tanpa perlu login.</p>
+          </div>
+
+          <form class="track-form" id="trackForm">
+            <input type="text" id="trackQueryInput" placeholder="Contoh: A-001 atau EH-..." required>
+            <button type="submit" class="btn btn-primary">Lacak Sekarang</button>
+          </form>
+
+          <div class="recent-orders-bar" id="recentOrdersBar" style="display:none;">
+            <span>Pesanan terakhirmu:</span>
+            <div id="recentOrderChips" class="chip-row"></div>
+          </div>
+
+          <div id="trackResultContainer" class="track-result" style="display:none;">
+            <!-- Diisi dinamis oleh app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         KONTAK & FOOTER
+    ==================================================================== -->
+    <footer class="footer" id="kontak">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand">
+            <strong id="footerBrandName">El Syifa</strong>
+            <small id="footerBrandSub">kopi spesialti</small>
+          </div>
+          <p class="footer-info" id="footerAddress">Jl. Melati No. 18, Bandung • Buka 08.00 - 22.00 WIB</p>
+        </div>
+        <div class="footer-actions">
+          <button class="btn btn-outline" onclick="scrollToSection('menu')">Pesan Online</button>
+          <button class="btn btn-primary" onclick="openStaffLoginModal()">Panel Staf / Kasir</button>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> <span id="footerCopyBrand">El Syifa Kopi Spesialti</span>. PWA Self-Order &amp; GAS REST API.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Cart Bar (Mobile Friendly) -->
+  <div class="floating-cart-bar" id="floatingCartBar" style="display:none;" onclick="openCartModal()">
+    <div class="fcb-left">
+      <span class="fcb-count" id="fcbCount">0 item</span>
+      <strong id="fcbTotal">Rp0</strong>
+    </div>
+    <span class="fcb-cta">Lihat Keranjang &amp; Bayar →</span>
+  </div>
+
+  <!-- ===================================================================
+       MODAL KERANJANG & CHECKOUT (SELF-ORDER)
+  ==================================================================== -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Keranjang &amp; Pembayaran</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="cartModalBody">
+        <!-- Step 1: Keranjang & Form Checkout -->
+        <div id="checkoutStepForm">
+          <div id="cartItemsList" class="cart-items-list"></div>
+
+          <div class="cart-summary-box" id="cartSummaryBox">
+            <div class="summary-row">
+              <span>Total Bayar</span>
+              <strong id="cartTotalDisplay">Rp0</strong>
+            </div>
+          </div>
+
+          <form id="checkoutForm" class="checkout-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="custName">Nama Pemesan *</label>
+                <input type="text" id="custName" placeholder="Mis. Budi Santoso" required>
+              </div>
+              <div class="form-group">
+                <label for="custWa">No. WhatsApp *</label>
+                <input type="tel" id="custWa" placeholder="081234567890" required>
+                <small class="form-hint">Untuk kirim nota digital &amp; info pesanan siap.</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="custNotes">Catatan Pesanan (Opsional)</label>
+              <input type="text" id="custNotes" placeholder="Mis. Less sugar, es dipisah, extra shot">
+            </div>
+
+            <div class="form-group">
+              <label>Metode Pembayaran *</label>
+              <div class="pay-method-grid">
+                <label class="pay-option">
+                  <input type="radio" name="payMethod" value="QRIS" checked>
+                  <span><strong>QRIS Dinamis</strong><small>Nominal otomatis terisi</small></span>
+                </label>
+                <label class="pay-option">
+                  <input type="radio" name="payMethod" value="Transfer">
+                  <span><strong>Transfer Bank</strong><small>BCA / Rekening Toko</small></span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnSubmitOrder">
+              Buat Pesanan Sekarang
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: Konfirmasi Pembayaran QRIS / Transfer -->
+        <div id="checkoutStepPayment" style="display:none;">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL NOTA DIGITAL (?nota=ID_ORDER)
+  ==================================================================== -->
+  <div class="modal-backdrop" id="notaModal" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h3>Nota Digital Resmi</h3>
+        <button class="close-btn" onclick="closeModal('notaModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="notaModalBody">
+        <!-- Diisi dinamis oleh app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL LOGIN STAF (PIN KASIR / ADMIN)
+  ==================================================================== -->
+  <div class="modal-backdrop" id="staffLoginModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3>Login Staf Kedai</h3>
+        <button class="close-btn" onclick="closeModal('staffLoginModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Masukkan PIN Kasir atau PIN Pemilik (Admin) untuk membuka panel operasional.</p>
+        <form id="staffLoginForm" class="stack-form">
+          <div class="form-group">
+            <label for="staffPinInput">PIN Staf</label>
+            <input type="password" id="staffPinInput" inputmode="numeric" placeholder="••••" required>
+            <small class="form-hint">Default demo: Kasir <code>1234</code> • Admin <code>9999</code></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Masuk Panel Staf</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       PANEL STAF (KASIR, PRODUK, PELANGGAN, LAPORAN & AI, PENGATURAN)
+  ==================================================================== -->
+  <section class="staff-panel" id="staffPanel" style="display:none;">
+    <div class="staff-topbar">
+      <div class="container staff-topbar-inner">
+        <div class="staff-brand">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                <line x1="6" y1="2" x2="6" y2="4"/>
+                <line x1="10" y1="2" x2="10" y2="4"/>
+                <line x1="14" y1="2" x2="14" y2="4"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong id="staffStoreName">El Syifa</strong>
+              <small id="staffBrandSub">kopi spesialti</small>
+            </span>
+          </div>
+          <span class="role-badge" id="staffRoleBadge">Kasir</span>
+          <span class="conn-badge" id="connModeBadge">Mode Demo Lokal</span>
+        </div>
+        <div class="staff-top-actions">
+          <button class="btn btn-outline btn-sm" onclick="refreshStaffData()">↻ Segarkan</button>
+          <button class="btn btn-outline btn-sm" onclick="exitStaffPanel()">← Kembali ke Toko</button>
+          <button class="btn btn-danger btn-sm" onclick="logoutStaff()">Keluar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container staff-tabs-wrap">
+      <div class="staff-tabs" id="staffTabs">
+        <button class="staff-tab active" data-tab="kasir">Kasir &amp; Antrian</button>
+        <button class="staff-tab admin-only" data-tab="produk">Produk &amp; Populer</button>
+        <button class="staff-tab admin-only" data-tab="pelanggan">Pelanggan</button>
+        <button class="staff-tab admin-only" data-tab="laporan">Laporan &amp; Tanya AI</button>
+        <button class="staff-tab admin-only" data-tab="pengaturan">Pengaturan</button>
+      </div>
+    </div>
+
+    <div class="container staff-content">
+      <!-- TAB 1: KASIR & ANTRIAN -->
+      <div class="staff-pane active" id="pane-kasir">
+        <div class="kasir-toolbar">
+          <div class="queue-filter-tabs" id="queueFilterTabs">
+            <button class="q-tab active" data-status="Menunggu">Menunggu Bayar <span class="q-count" id="cntMenunggu">0</span></button>
+            <button class="q-tab" data-status="Diproses">Diproses <span class="q-count" id="cntDiproses">0</span></button>
+            <button class="q-tab" data-status="Siap">Siap Diambil <span class="q-count" id="cntSiap">0</span></button>
+            <button class="q-tab" data-status="Selesai">Selesai <span class="q-count" id="cntSelesai">0</span></button>
+          </div>
+          <label class="auto-refresh-toggle">
+            <input type="checkbox" id="chkAutoRefresh" checked>
+            <span>Auto-refresh (15 dtk)</span>
+          </label>
+        </div>
+
+        <div class="kasir-layout">
+          <div class="orders-board" id="staffOrdersList"></div>
+          <aside class="quick-stock-panel">
+            <h4>Stok Cepat Menu</h4>
+            <p class="muted small">Klik untuk ubah Tersedia / Habis.</p>
+            <div id="quickStockList" class="quick-stock-list"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANAJEMEN PRODUK (ADMIN) -->
+      <div class="staff-pane" id="pane-produk">
+        <div class="pane-header">
+          <h3>Manajemen Produk &amp; Menu Populer</h3>
+          <button class="btn btn-primary" onclick="openProductModal()">+ Tambah Menu</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="staffProdukTable">
+            <thead>
+              <tr>
+                <th>Menu</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Populer</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="staffProdukBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: DATABASE PELANGGAN (ADMIN) -->
+      <div class="staff-pane" id="pane-pelanggan">
+        <div class="pane-header">
+          <h3>Database Pelanggan WhatsApp</h3>
+          <div class="pane-actions">
+            <input type="search" id="custSearchInput" placeholder="Cari nama / no WA..." class="input-sm">
+            <label class="chk-inline"><input type="checkbox" id="chkRepeatOnly"> Repeat Buyer (&gt;1x)</label>
+            <button class="btn btn-outline btn-sm" onclick="exportCustomersCSV()">Ekspor CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No. WhatsApp</th>
+                <th>Nama Terakhir</th>
+                <th>Kunjungan</th>
+                <th>Total Belanja</th>
+                <th>Order Terakhir</th>
+              </tr>
+            </thead>
+            <tbody id="staffPelangganBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: LAPORAN GRAFIK & TANYA AI (ADMIN) -->
+      <div class="staff-pane" id="pane-laporan">
+        <div class="pane-header">
+          <h3>Laporan Penjualan &amp; Asisten AI</h3>
+          <button class="btn btn-outline btn-sm" onclick="exportOrdersCSV()">Ekspor Laporan CSV</button>
+        </div>
+
+        <div class="kpi-grid" id="reportKpiGrid"></div>
+
+        <div class="report-charts-grid">
+          <div class="card-box">
+            <h4>Omzet per Jam (Pesanan Lunas)</h4>
+            <div id="hourlyChartBox" class="chart-box"></div>
+          </div>
+          <div class="card-box">
+            <h4>Menu Terlaris &amp; Metode Bayar</h4>
+            <div id="topMenuChartBox"></div>
+            <div id="paymentSplitBox" class="pay-split-box"></div>
+          </div>
+        </div>
+
+        <div class="card-box ai-box">
+          <div class="ai-header">
+            <div>
+              <h4>✨ Asisten Analisa Bisnis AI</h4>
+              <p class="muted small">Tanyakan performa omzet, jam ramai, rekomendasi promo, atau menu terlaris.</p>
+            </div>
+          </div>
+          <div class="ai-quick-prompts">
+            <button class="chip" onclick="askQuickAI('Menu apa yang paling laris dan apa saran bundlingnya?')">Menu terlaris &amp; bundling?</button>
+            <button class="chip" onclick="askQuickAI('Bagaimana tren omzet dan jam paling ramai?')">Jam ramai &amp; omzet?</button>
+            <button class="chip" onclick="askQuickAI('Siapa pelanggan paling loyal dan strategi retensinya?')">Strategi retensi pelanggan?</button>
+          </div>
+          <div class="ai-chat-log" id="aiChatLog">
+            <div class="ai-msg bot">Halo! Saya siap membantu menganalisa data penjualan <strong>El Syifa</strong>. Silakan ajukan pertanyaan di bawah.</div>
+          </div>
+          <form id="aiChatForm" class="ai-chat-form">
+            <input type="text" id="aiQuestionInput" placeholder="Ketik pertanyaan analisa penjualan..." required>
+            <button type="submit" class="btn btn-primary" id="btnAskAI">Tanya AI</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 5: PENGATURAN (ADMIN) -->
+      <div class="staff-pane" id="pane-pengaturan">
+        <div class="pane-header">
+          <h3>Pengaturan Toko &amp; Koneksi Backend GAS</h3>
+        </div>
+        <form id="settingsForm" class="settings-grid">
+          <div class="card-box">
+            <h4>Koneksi Google Apps Script (REST API)</h4>
+            <div class="form-group">
+              <label for="setGasUrl">URL Web App GAS (/exec)</label>
+              <input type="url" id="setGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
+              <small class="form-hint">Kosongkan untuk menjalankan Mode Demo Lokal (data tersimpan di browser).</small>
+            </div>
+            <div class="form-row-2">
+              <button type="button" class="btn btn-outline btn-sm" onclick="testGasConnection()">Uji Koneksi GAS</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoData()">Reset Data Demo</button>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h4>Identitas Kedai</h4>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="setNamaToko">Nama Toko</label>
+                <input type="text" id="setNamaToko" required>
+              </div>
+              <div class="form-group">
+                <label for="setSubjudul">Subjudul Brand</label>
+                <input type="text" id="setSubjudul">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="setTagline">Tagline Hero</label>
+              <input type="text" id="setTagline">
+            </div>
+            <div class="form-group">
+              <label for="setAlamat">Alamat &amp; Jam Buka</label>
+              <input type="text" id="setAlamat">
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h4>Pembayaran &amp; QRIS Dinamis</h4>
+            <div class="form-group">
+              <label for="setQrisStatis">String QRIS Statis Toko</label>
+              <textarea id="setQrisStatis" rows="3" placeholder="000201010211...6304XXXX"></textarea>
+              <small class="form-hint">Otomatis diubah menjadi QRIS Dinamis (nominal + CRC16) saat pelanggan checkout.</small>
+            </div>
+            <div class="form-group">
+              <label for="setRekening">Info Rekening Transfer</label>
+              <input type="text" id="setRekening" placeholder="BCA 1234567890 a.n. El Syifa Kopi">
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h4>Keamanan, Tema &amp; Integrasi Pro</h4>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="setPinKasir">PIN Kasir</label>
+                <input type="text" id="setPinKasir" required>
+              </div>
+              <div class="form-group">
+                <label for="setPinAdmin">PIN Admin</label>
+                <input type="text" id="setPinAdmin" required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="setModeWa">Mode Kirim Nota WA</label>
+                <select id="setModeWa">
+                  <option value="Manual_1Klik">Manual 1-Klik (Gratis Rp0)</option>
+                  <option value="Otomatis_API">Otomatis API (WA Gateway)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="setDefaultTheme">Tema Bawaan</label>
+                <select id="setDefaultTheme">
+                  <option value="Dark">Dark Forest (Default)</option>
+                  <option value="Light">Warm Cream (Light)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="setAiKey">API Key Gemini AI (Opsional, disimpan di Script Properties GAS)</label>
+              <input type="password" id="setAiKey" placeholder="Biarkan kosong jika tidak mengubah">
+            </div>
+            <div class="form-group">
+              <label for="setWaToken">Token WA Gateway Fonnte (Opsional, disimpan di Script Properties GAS)</label>
+              <input type="password" id="setWaToken" placeholder="Biarkan kosong jika tidak mengubah">
+            </div>
+          </div>
+
+          <div class="settings-submit-bar">
+            <button type="submit" class="btn btn-primary btn-lg">Simpan Semua Pengaturan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MODAL TAMBAH / EDIT PRODUK (ADMIN)
+  ==================================================================== -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Tambah Menu</h3>
+        <button class="close-btn" onclick="closeModal('productModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm" class="stack-form">
+          <input type="hidden" id="prodId">
+          <div class="form-group">
+            <label for="prodName">Nama Menu *</label>
+            <input type="text" id="prodName" required>
+          </div>
+          <div class="form-group">
+            <label for="prodDesc">Deskripsi Singkat</label>
+            <textarea id="prodDesc" rows="2"></textarea>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prodCat">Kategori</label>
+              <select id="prodCat">
+                <option value="Kopi">Kopi</option>
+                <option value="Non-Kopi">Non-Kopi</option>
+                <option value="Pastry & Cemilan">Pastry &amp; Cemilan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prodPrice">Harga (Rp) *</label>
+              <input type="number" id="prodPrice" min="0" step="500" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prodStock">Status Stok</label>
+              <select id="prodStock">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Habis">Habis</option>
+              </select>
+            </div>
+            <div class="form-group chk-center">
+              <label class="chk-inline">
+                <input type="checkbox" id="prodPopular">
+                <span>Tampilkan di Minuman Populer</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="prodPhotoUrl">URL Foto Menu</label>
+            <input type="text" id="prodPhotoUrl" placeholder="./images/menu-kopi-susu.png atau https://...">
+          </div>
+          <div class="form-group">
+            <label for="prodPhotoFile">Atau Unggah Foto (Otomatis ke Drive saat mode GAS)</label>
+            <input type="file" id="prodPhotoFile" accept="image/*">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Simpan Menu</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Thermal Print Area (Hanya tampil saat window.print()) -->
+  <div id="printReceiptArea" class="print-only"></div>
+
+  <script src="./qr.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

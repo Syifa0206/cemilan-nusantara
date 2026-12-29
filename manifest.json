@@ -1,0 +1,26 @@
+{
+  "name": "El Syifa — Kopi Spesialti",
+  "short_name": "El Syifa",
+  "description": "Aplikasi kedai kopi spesialti, self-order QR, lacak pesanan real-time, dan nota digital.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1B221C",
+  "background_color": "#1B221C",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
